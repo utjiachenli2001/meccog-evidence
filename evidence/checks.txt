@@ -1,0 +1,98 @@
+Checks of the entry, run on 25 December 2026, 10:09 UTC
+
+1. Quotes, places and numbers against the full texts (code/verify.py)
+
+P1.F1   for      OK
+P1.F2   for      OK
+P1.F3   against  OK
+P1.F4   for      OK
+P1.F5   for      OK
+P1.F6   for      OK
+P1.F7   against  OK
+P1.F8   for      OK
+P2.F1   against  OK
+P3.F1   none     OK
+P3.F2   against  OK
+P3.F3   against  OK
+P3.F4   none     OK
+P4.F1   none     OK
+P5.F1   against  OK
+P5.F2   for      OK
+P6.F1   for      OK
+P6.F2   none     OK
+P7.F1   against  OK
+P7.F2   against  OK
+P8.F1   against  OK
+P9.F1   for      OK
+P10.F1  against  OK
+P11.F1  against  OK
+24 findings from 11 papers: 13 quotes compared, 111 strings looked up at the named place, 135 numbers covered (14 values rest on a look at the picture only); lines with a problem: 0
+
+2. Can check 1 fail? Rows damaged on purpose (code/selftest.py)
+
+112 damaged copies, 112 noticed, 0 missed
+
+3. First reading against second reading (code/compare.py)
+
+P1.F2   stg      first: 2 strong   second: 3 moderate
+P1.F3   eff      first: qualitative   second: dpH=1.12
+P1.F3   eff_src  first: visual_only   second: printed_in_text
+P1.F6   eff      first: qualitative   second: ~dpH=1.1
+P1.F6   eff_src  first: visual_only   second: estimated_from_figure
+P2.F1   eff      first: qualitative   second: ~0.85x
+P2.F1   eff_src  first: visual_only   second: estimated_from_figure
+P4.F1   rel      first: 0.6   second: 0.5
+P9.F1   eff      first: qualitative   second: ~1.35x
+P9.F1   eff_src  first: visual_only   second: estimated_from_figure
+lines compared: 22; cells compared: 242; cells that differ: 10 (4.1%); lines with a difference: 6 (27%)
+per column: {'dir': 0, 'eff': 4, 'eff_src': 4, 'p': 0, 'p_src': 0, 'n': 0, 'n_src': 0, 'loc': 0, 'cls': 0, 'stg': 1, 'rel': 1}
+lines only in the second reading (missed at first): ['P1.F8', 'P3.F4']
+lines dropped in the second reading: []
+
+4. DOI and PubMed ID of every paper, corrections and preprint links in PubMed (code/check_ids.py)
+
+P1 29946028 DOI ok | Proc Natl Acad Sci U S A | Prasad | Research Support, N.I.H., Extramural, Research Support, Non-U.S. Gov't, Research Support, U.S. Gov't, Non-P.H.S. | []
+P2 40845853 DOI ok | Stem Cell Reports | Bell | Research Support, N.I.H., Extramural | []
+P3 42182449 DOI ok | bioRxiv | Revanna | Preprint | []
+P4 36825945 DOI ok | J Cell Sci | Somogyi | Research Support, Non-U.S. Gov't | []
+P5 32517777 DOI ok | Mol Neurodegener | Larramona-Arcas | Research Support, Non-U.S. Gov't | []
+P6 35031484 DOI ok | Neurobiol Dis | Machlovi | Research Support, N.I.H., Extramural, Research Support, Non-U.S. Gov't | []
+P7 41103078 DOI ok | Autophagy | Krogsaeter |  | [('UpdateOf', '37873080')]
+P8 39975381 DOI ok | bioRxiv | Mesentier-Louro | Preprint | []
+P9 37777962 DOI ok | Cell Rep | Lee | Research Support, Non-U.S. Gov't | []
+P10 40675218 DOI ok | J Biol Chem | Nyberg | Research Support, Non-U.S. Gov't | []
+P11 42274838 DOI ok | Mol Neurobiol | Nechushtai |  | [('ErratumIn', '42446758')]
+preprint of P1 [('PPR', 'PPR20176', '10.1101/243097', 'The Amyloid Clearance Defect in ApoE4 Astrocytes is Corrected by Epigenetic Restoration of NHE6')]
+journal version of P8 [('MED', '42636814', '10.1016/j.stem.2026.08.001', 'Cholesterol dysregulation in APOE4 astrocytes promotes α-synuclein pathology in miBrains.')]
+correction of P11 [('MED', '42446758', '10.1007/s12035-026-06067-5', "Correction: APOE4-Expressing Astrocytes Exhibit Parkinson's Disease-Related Pathology.")]
+preprint of P7 37873080 bioRxiv Lysosomal proteomics reveals mechanisms of neuronal apoE4-associated lysosomal dysfunction. ['PMC10592882']
+
+5. Check program of the organisers, validate_submission.py (revised 2026-10-26, unchanged on 25 December 2026)
+
+5a. The file as delivered: the author's e-mail and web address are still open
+
+
+==================================================================
+SUBMISSION NOT VALID — 2 thing(s) to fix, 0 suggestion(s)
+==================================================================
+
+MUST FIX (the submission will be rejected until these are corrected):
+  • [row 3, column B] Method sheet: '[to be filled by the author]' does not look like an email address.
+  • [row 4, column B] Method sheet: '[to be filled by the author]' does not look like a public https address, for example https://github.com/yourname/your-repo.
+
+exit code 1
+
+5b. The same file with example values on the Method sheet, option --strict
+
+
+==================================================================
+SUBMISSION VALID — no problems found.
+==================================================================
+
+Your spreadsheet passed all checks. You can submit it.
+
+exit code 0
+
+Note: the check program does not notice that 'Team' and 'Commit SHA' are still open. fill_method.py asks for all of them.
+
+6. Links in the check list, opened in a browser on 25 December 2026: all 10 article pages contain the searched words (21 of 21), all 11 figure pages open.
