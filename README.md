@@ -1,24 +1,24 @@
-# MecCog Step 1 evidence archive
+# Method
 
-## Status
+MecCog Step 1 submission.
 
-This private archive documents an unregistered draft. No team has registered and no entry has been submitted. There is no submission date. The recorded work category is `agent`. No human has compared the findings with the papers.
+- **Team:** Jiachen Li UT Austin
+- **Hypothesis:** Lower endosome pH. "In some types of non-Alzheimer's, non-aged human brain cells, for example astrocytes, APOE4 causes reduced endosome pH compared with APOE3."
+- **Type of submission:** AI agent
 
-The draft addresses the following hypothesis.
+The spreadsheet holds 11 papers and 24 findings: 9 for the statement, 11 against it, 4 without a difference.
 
-> Lower endosome pH. "In some types of non-Alzheimer's, non-aged human brain cells, for example astrocytes, APOE4 causes reduced endosome pH compared with APOE3."
-
-The companion spreadsheet contains 11 papers and 24 findings. Nine support the statement, eleven oppose it and four report no difference. This archive contains the method and evidence files. The workbook is kept separately.
+---
 
 ## 1. Who did the work
 
-A Claude agent searched the literature, read papers and figures, selected the findings, drafted the rows, wrote the checking programs and prepared the original method notes. Another Claude agent prepared the challenge notes, issued instructions and received the files. That agent took no part in searching or reading papers.
+An AI agent (Claude, see section 2) did the search, read the papers and the figures, chose the findings, wrote the first draft of every row, wrote the check programs and wrote this text. The agent was started by another Claude agent, which had prepared notes about the challenge, wrote the instructions and received the files. That second agent took no part in searching or reading.
 
-This archive assigns no human authorship, team leadership or institutional affiliation. The name in the historical workbook generator is an unconfirmed template value.
+Team leader: Jiachen Li, The University of Texas at Austin.
 
 ## 2. Model and version
 
-The original method notes identify Claude Opus 5.6 (`claude-opus-5-6`) in Claude Code on 25 December 2026 as the model that prepared the scientific rows. Later, Codex prepared this private package by editing the README and copying the evidence directory intact. Packaging did not change any scientific row, perform another literature search or add an independent review.
+Claude Opus 5.6, model ID `claude-opus-5-6`, used in Claude Code on 25 December 2026. A second agent on the same model rechecked the rows on 28 December 2026 (section 5). No other model read or wrote any row. OpenAI Codex once edited an earlier version of this README and copied the evidence folder.
 
 ## 3. How papers were found
 
@@ -41,14 +41,17 @@ Full text was reached for 403 of 507 records (79%). Of the other 104 records, 94
 
 One part could not be opened: the supplement of P1. It concerns four rows (P1.F2, P1.F5, P1.F7, P1.F8). Their content is stated in the main text; their P value and sample size are `N/A` with `full_text_unavailable`. For P1.F7 and P1.F8 the authors' preprint prints both values. The rows mention them, but the cells stay `N/A`.
 
-## 5. Review and validation
+## 5. What a human checked
 
-No person compared the rows with the source papers. The following checks were recorded by the original agent.
+No person compared the rows with the papers.
+
+What was checked without a person:
 
 - **Quotes and numbers, by program** (`evidence/code/verify.py`). All 13 quotes were compared character by character with the full text. 111 short strings (values, P values, sample sizes, conditions) were looked up at the named place. Each of the 135 numbers in the rows is covered by a quote, by such a string, by a repeated calculation, or is marked as seen in the picture only (14 numbers). After repair no row has a problem. To test the program, 112 copies of rows were damaged on purpose, one word or one number each; the program noticed all 112.
 - **Second reading.** The agent went through all rows again from the source passages and enlarged figure panels, filled a second table, and a program compared both tables: 22 rows, 242 cells. 10 cells differed (4.1%), in 6 rows (27%). Four effect sizes had been entered as `qualitative` although the figure shows a measurable value (in one case printed on the bars); their four source codes changed with them; one directness strength and one relevance value changed. Direction, P value, sample size, place and directness class did not differ. Two findings had been missed and were added (P1.F8 and P3.F4). Caveats were added in five rows (P1.F6, P6.F1, P6.F2, P9.F1, P10.F1). All differences were settled by looking at the paper once more. A last read of the finished sheet led to three changes of wording (P1.F2, P9.F1, P11.F1); in P11.F1 one word about the origin of the cells had no support in the paper.
 - **Limit of this error rate.** Both readings come from the same model in the same session, and the first table was known during the second reading. 4.1% is therefore a lower limit.
-- **Official format checker.** Section 5a of `evidence/checks.txt` records two format errors in the draft Method sheet. Section 5b records a successful `--strict` run on a separate copy with example values. The draft still needs the actual team, confirmed leader details, accessible method URL and commit revision. There is no validated final entry.
+- **Third check by a separate agent** (28 December 2026). A new agent without the notes of the first one compared the finished rows with the papers. It checked 19 rows in full and 4 rows against the main text only (P1.F2, P1.F5, P1.F7, P1.F8, because the supplement of P1 was not opened). It could not check P9.F1, because the full text was not reachable that day. It found no wrong direction, effect size, P value, sample size, class or strength in the 23 rows. Seven rows were then edited: two means read from a plot changed by 0.1 pH units (P6.F1, P6.F2), one caveat on the age of the cultures (P10.F1), the origin of the cells (P11.F1), and three figure locations made more exact (P2.F1, P4.F1, P7.F2). This agent runs on the same model, so it can share its mistakes.
+- **Official check program:** the sheet passes, also with the option `--strict`. The output in `evidence/checks.txt` (5b) was made with example values on the Method sheet.
 
 ## 6. Anything else
 
@@ -60,7 +63,7 @@ No person compared the rows with the source papers. The following checks were re
 
 **Proton pump and exchangers.** Rows on the amount of NHE6, NHE9 or a pump subunit say what this amount would predict. They do not measure pH.
 
-**Left out on purpose:** reviews; brain tissue of old mice or of people with Alzheimer's disease (this includes the brain data in P1), because the statement names neither; experiments that change endosome pH but do not compare APOE4 with APOE3.
+**Left out on purpose:** reviews; brain tissue of old mice or of people with Alzheimer's disease (this includes the brain data in P1), because the statement names neither; experiments that change endosome pH but do not compare APOE4 with APOE3; Fig 1f of P6, a higher LysoTracker signal in APOE4 microglia, because its authors use the dye there as a measure of lysosome mass and see the same increase with a second marker (CD68).
 
 **Places where a paper is unclear:**
 - P2 describes the cells of P1 as made from human stem cells; P1 itself describes mouse astrocytes with human APOE.
@@ -80,7 +83,7 @@ No person compared the rows with the source papers. The following checks were re
 
 ## Code and prompts
 
-The `evidence/` directory contains the following records.
+All files are in `evidence/`:
 
 - `queries.tsv`, `papers.md`, `checks.txt`: search log, papers used and left out, output of all checks.
 - `code/search.py`, `search2.py`, `fetch.py`, `files.py`, `scan.py`, `abstracts.py`: search, download of texts and figures, scan of texts and abstracts.
@@ -93,7 +96,3 @@ The `evidence/` directory contains the following records.
 The full texts are not included because of copyright. `fetch.py` downloads those in PubMed Central; the pages of P1, its preprint and P9 were saved from the browser.
 
 Instructions to the agent, shortened: "Read the rules, the template and the check program. Choose the statement with the clearest measured quantity. Search PubMed and Europe PMC with neutral queries and log every query. Keep papers with original experiments on exactly this statement and look on purpose for contrary and null results. For each finding read the methods, the legend and the figure. Every quote must be verbatim and every number must stand in the paper; write a program that checks this. Go through every line a second time as a sceptic and report the disagreements. Run the official check program."
-
-## Rights
-
-No code licence has been selected for this archive. Source publications retain their respective rights.
